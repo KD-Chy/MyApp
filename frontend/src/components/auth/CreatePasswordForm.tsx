@@ -1,11 +1,10 @@
 // import { useMemo, useState } from "react";
-import { useState} from "react";
+import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { FaCheck, FaEye, FaEyeSlash } from "react-icons/fa";
 import { disabledStyles } from "@/styles/uiStyles";
 import {
     focusFieldStyles,
-    focusIconButtonStyles,
     focusButtonStyles,
 } from "@/styles/uiStyles";
 import {
@@ -108,25 +107,25 @@ const CreatePasswordForm = () => {
                 aria-labelledby="reset-success-heading"
                 aria-live="polite"
             >
-                <div className="flex justify-center">
-                    {/* Actual logo component */}
-                    <div className="items-center justify-center text-2xl font-bold">
-                        MyApp
-                    </div>
+                <div className="flex items-center justify-center text-2xl font-bold">
+                    MY_APP
                 </div>
                 <div className="text-center">
-                    <div className="max-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-green-100 text-green-600">
-                        <FaCheck
-                            className="text-xl"
-                            aria-hidden="true"
-                        />
+
+                    <div className="flex items-center justify-center gap-2" >
+                        <div className="max-auto flex h-8 w-8 items-center justify-center rounded-full bg-green-100 text-green-600">
+                            <FaCheck
+                                className="text-xl"
+                                aria-hidden="true"
+                            />
+                        </div>
+                        <h1
+                            id="reset-success-heading"
+                            className="text-2xl font-bold tracking-tight text-gray-900"
+                        >
+                            Password reset successful
+                        </h1>
                     </div>
-                    <h1
-                        id="reset-success-heading"
-                        className="text-2xl font-bold tracking-tight text-gray-900"
-                    >
-                        Password reset successful
-                    </h1>
                     <p className="mt-3 text-sm leading-6 text-gray-500">
                         Your password has been updated. You can now sign in
                         using your new password.
@@ -178,7 +177,7 @@ const CreatePasswordForm = () => {
                     New password
                 </label>
 
-                <div className="relative">
+                <div className="relative flex space-y-1">
                     <input
                         id="new-password"
                         name="newPassword"
@@ -204,12 +203,12 @@ const CreatePasswordForm = () => {
                         onClick={() => setShowPassword((current) => !current)}
                         aria-label={showPassword ? "Hide password" : "Show password"}
                         aria-pressed={showPassword}
-                        className={`absolute inset-y-0 right-0 flex items-center px-3 text-gray-400 transition hover:text-gray-700 ${focusIconButtonStyles}`}
+                        className={`absolute inset-y-0 right-0 flex items-center px-3 text-gray-400 transition hover:text-gray-700`}
                     >
                         {showPassword ? <FaEyeSlash /> : <FaEye />}
                     </button>
                 </div>
-                <PasswordStrengthIndicator password = {password} />
+                <PasswordStrengthIndicator password={password} />
             </div>
 
             {/* Confirm password */}
@@ -246,7 +245,7 @@ const CreatePasswordForm = () => {
                                 ? "password-mismatch"
                                 : undefined
                         }
-                        className={`block w-full rounded-lg border border-gray-300 px-4 py-3 pr-11 text-sm text-gray-900 outline-none transition ${focusFieldStyles}`}                        placeholder="Confirm your new password"
+                        className={`block w-full rounded-lg border border-gray-300 px-4 py-3 pr-11 text-sm text-gray-900 outline-none transition ${focusFieldStyles}`} placeholder="Confirm your new password"
                     />
 
                     <button
