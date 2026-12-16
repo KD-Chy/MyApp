@@ -267,7 +267,10 @@ export default function SignupForm() {
 
                     {/* Display server error */}
                     {isSignupError && (
-                        <div className="w-full bg-red-100 text-center text-sm text-red-700 wrap-break-word">
+                        <div
+                            className="w-full bg-red-100 text-center text-sm text-red-700 wrap-break-word"
+                            role="alert"
+                        >
                             {isSignupError}
                         </div>
                     )}
@@ -280,6 +283,7 @@ export default function SignupForm() {
                     >
                         {loading ? "Creating Account..." : "Create Account"}
                     </button>
+                    
                     <div className="flex items-center">
                         <div className="flex-1 border-t border-gray-500"></div>
 
